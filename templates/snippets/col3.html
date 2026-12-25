@@ -1,11 +1,13 @@
 <div id="col3">
   <h2>Мы находимся</h2>
-  <form method="get" id="searchform" action="#">
+  <form method="get" id="searchform" role="search" aria-describedby="search-demo-note">
     <div>
-      <input type="text" value="" name="s" id="s" />
-      <input type="submit" id="searchsubmit" value="Search" />
+      <label class="visually-hidden" for="s">Поиск по сайту</label>
+      <input type="search" value="" name="s" id="s" placeholder="Поиск" disabled />
+      <input type="submit" id="searchsubmit" value="Найти" disabled />
     </div>
   </form>
+  <p class="demo-note" id="search-demo-note">Демонстрационная форма: поиск пока не подключён.</p>
   <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit,
     sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat.
     Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis
