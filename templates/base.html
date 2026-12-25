@@ -3,8 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="MySite — учебный сайт веб-студии: услуги, цены и примеры работ.">
 <title>{% block title %}Главная{% endblock %} — MySite</title>
+<meta name="description" content="{% block description %}Веб-студия MySite: лендинги, корпоративные сайты, интернет-магазины и поддержка. Понятный процесс и адаптивный дизайн.{% endblock %}">
+<meta name="robots" content="{% block robots %}index, follow{% endblock %}">
+{% block canonical %}
+<link rel="canonical" href="{{ canonical_url }}">
+{% endblock %}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MySite">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="{{ self.title() }} — MySite">
+<meta property="og:description" content="{{ self.description() }}">
+<meta property="og:image" content="{{ site_url }}{{ url_for('static', filename='images/og-image.png') }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MySite — веб-студия для небольших проектов">
+{% block og_url %}
+<meta property="og:url" content="{{ canonical_url }}">
+{% endblock %}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ self.title() }} — MySite">
+<meta name="twitter:description" content="{{ self.description() }}">
+<meta name="twitter:image" content="{{ site_url }}{{ url_for('static', filename='images/og-image.png') }}">
+<meta name="theme-color" content="#506670">
+<link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
 <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet" type="text/css" />
 </head>
 <body>

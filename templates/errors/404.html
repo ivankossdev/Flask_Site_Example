@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Страница не найдена{% endblock %}
+{% block description %}Запрошенная страница не найдена.{% endblock %}
+{% block robots %}noindex{% endblock %}
+{% block canonical %}{% endblock %}
+{% block og_url %}{% endblock %}
+{% block content %}
+<article id="col2" class="content error-page">
+  <h1>Страница не найдена</h1>
+  <p class="lead">Возможно, ссылка устарела или в адресе есть опечатка.</p>
+  <p><a class="button" href="{{ url_for('main.home') }}">Вернуться на главную</a></p>
+</article>
+{% include "snippets/col1.html" %}
+{% include "snippets/col3.html" %}
+{% endblock %}

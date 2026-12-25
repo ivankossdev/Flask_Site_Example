@@ -1,8 +1,9 @@
 {% extends "base.html" %}
 {% block title %}Прайс{% endblock %}
+{% block description %}Ориентировочные цены на разработку сайтов: лендинг, корпоративный сайт, интернет-магазин и поддержка. Узнайте, из чего складывается стоимость и как мы работаем.{% endblock %}
 {% block content %}
 <article id="col2" class="content">
-  <h2>Стоимость услуг</h2>
+  <h1>Стоимость услуг</h1>
   <p class="lead">Стоимость зависит от объёма задач и нужных интеграций. В таблице — ориентиры для типовых проектов.</p>
   <div class="table-wrap" role="region" aria-label="Таблица цен" tabindex="0">
     <table class="price-table" role="table">
@@ -39,14 +40,17 @@
     </table>
   </div>
   <p class="note">Цены приведены для примера. Точная смета готовится после обсуждения задачи.</p>
-  <h3>Как мы работаем</h3>
+  <h2>Как мы работаем</h2>
   <ol>
     <li>Обсуждаем задачу и цели.</li>
     <li>Готовим прототип и смету.</li>
     <li>Собираем и тестируем сайт.</li>
     <li>Запускаем и остаёмся на поддержке.</li>
   </ol>
-  <p><a class="button" href="{{ url_for('.work') }}">Посмотреть работы</a></p>
+  <div class="button-row">
+    <a class="button" href="{{ url_for('main.contact') }}">Оставить заявку</a>
+    <a class="button button-secondary" href="{{ url_for('main.work') }}">Посмотреть работы</a>
+  </div>
 </article>
 {% include "snippets/col1.html" %}
 {% include "snippets/col3.html" %}

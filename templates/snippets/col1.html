@@ -1,25 +1,22 @@
-<aside id="col1" class="sidebar" aria-label="Вход и голосование">
-  <section aria-labelledby="login-title">
-    <h2 id="login-title">Вход</h2>
-    <p class="demo-note" id="login-demo-note">Демонстрационная форма: вход пока не подключён.</p>
-    <form class="demo-form" aria-describedby="login-demo-note">
-      <label for="tf1">Имя</label>
-      <input type="text" id="tf1" name="username" autocomplete="username" disabled />
-      <label for="tf2">Пароль</label>
-      <input type="password" id="tf2" name="password" autocomplete="current-password" disabled />
-      <button type="submit" disabled>Войти</button>
-    </form>
+<aside id="col1" class="sidebar" aria-label="Услуги студии">
+  <section aria-labelledby="services-title">
+    <h2 id="services-title">Услуги</h2>
+    <ul class="sidebar-list">
+      <li>лендинги;</li>
+      <li>корпоративные сайты;</li>
+      <li>интернет-магазины;</li>
+      <li>поддержка и развитие.</li>
+    </ul>
+    <a class="button button-secondary" href="{{ url_for('main.price') }}">Смотреть цены</a>
   </section>
 
-  <section aria-labelledby="vote-title">
-    <h2 id="vote-title">Голосование</h2>
-    <p class="demo-note" id="vote-demo-note">Демонстрационная форма: голосование пока не подключено.</p>
-    <form class="demo-form" aria-describedby="vote-demo-note">
-      <fieldset disabled>
-        <legend>Выберите вариант</legend>
-        <label class="radio-option"><input id="rb1" name="vote" type="radio" value="yes" /> Да</label>
-        <label class="radio-option"><input id="rb2" name="vote" type="radio" value="no" /> Нет</label>
-      </fieldset>
-    </form>
+  <section aria-labelledby="process-title">
+    <h2 id="process-title">Процесс</h2>
+    <ol class="sidebar-list">
+      <li>Знакомство и задача.</li>
+      <li>Прототип и смета.</li>
+      <li>Разработка и тесты.</li>
+      <li>Запуск и поддержка.</li>
+    </ol>
   </section>
 </aside>

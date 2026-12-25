@@ -10,6 +10,9 @@ __pycache__
 .pytest_cache
 .coverage
 htmlcov
+instance
+*.db
+*.sqlite3
 .env
 .env.*
 requirements.in

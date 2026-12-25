@@ -1,7 +1,7 @@
 <footer id="footer">
-  <p>© MySite. Демонстрационный сайт на Flask.</p>
+  <p>© {{ current_year }} MySite. Сайт веб-студии.</p>
   <nav aria-label="Навигация в подвале">
-    <a href="{{ url_for('.home') }}">Главная</a>
-    <a href="#contacts">Контакты</a>
+    <a href="{{ url_for('main.home') }}">Главная</a>
+    <a href="{{ url_for('main.contact') }}">Контакты</a>
   </nav>
 </footer>

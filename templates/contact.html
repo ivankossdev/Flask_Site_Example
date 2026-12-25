@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Контакты{% endblock %}
+{% block description %}Оставьте заявку на разработку сайта или поддержку проекта. Веб-студия MySite свяжется с вами в рабочее время.{% endblock %}
+{% block content %}
+<article id="col2" class="content">
+  <h1>Обсудим ваш проект</h1>
+  <p class="lead">Расскажите о задаче, сроках и ориентирах по бюджету. Мы изучим запрос и вернёмся с вопросами или предложением.</p>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-list">
+        {% for category, message in messages %}
+          <p class="flash flash-{{ category }}" role="status">{{ message }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <form class="contact-form" method="post" action="{{ url_for('main.contact') }}" novalidate>
+    {{ form.hidden_tag() }}
+
+    <div class="form-field">
+      {{ form.name.label }}
+      {{ form.name() }}
+      <p class="field-error" id="name-errors">{{ form.name.errors[0] if form.name.errors else '' }}</p>
+    </div>
+
+    <div class="form-field">
+      {{ form.email.label }}
+      {{ form.email() }}
+      <p class="field-error" id="email-errors">{{ form.email.errors[0] if form.email.errors else '' }}</p>
+    </div>
+
+    <div class="form-field">
+      {{ form.phone.label }}
+      {{ form.phone() }}
+      <p class="field-error" id="phone-errors">{{ form.phone.errors[0] if form.phone.errors else '' }}</p>
+    </div>
+
+    <div class="form-field">
+      {{ form.message.label }}
+      {{ form.message() }}
+      <p class="field-error" id="message-errors">{{ form.message.errors[0] if form.message.errors else '' }}</p>
+    </div>
+
+    {{ form.submit(class_="button") }}
+    <p class="form-note">Нажимая «Отправить заявку», вы соглашаетесь на обработку персональных данных, указанных в форме, для ответа на обращение.</p>
+  </form>
+</article>
+{% include "snippets/col1.html" %}
+{% include "snippets/col3.html" %}
+{% endblock %}

@@ -1,4 +1,4 @@
-<aside id="col3" class="sidebar" aria-label="Контакты и поиск">
+<aside id="col3" class="sidebar" aria-label="Контакты студии">
   <section id="contacts" aria-labelledby="contacts-title">
     <h2 id="contacts-title">Контакты</h2>
     <address>
@@ -7,17 +7,12 @@
       <p><a href="tel:+70000000000">+7 (000) 000-00-00</a></p>
     </address>
     <p class="note">Контактные данные приведены для примера.</p>
+    <a class="button" href="{{ url_for('main.contact') }}">Оставить заявку</a>
   </section>
 
-  <section aria-labelledby="search-title">
-    <h2 id="search-title">Поиск</h2>
-    <form method="get" id="searchform" role="search" aria-describedby="search-demo-note">
-      <div>
-        <label class="visually-hidden" for="s">Поиск по сайту</label>
-        <input type="search" value="" name="s" id="s" placeholder="Поиск" disabled />
-        <input type="submit" id="searchsubmit" value="Найти" disabled />
-      </div>
-    </form>
-    <p class="demo-note" id="search-demo-note">Демонстрационная форма: поиск пока не подключён.</p>
+  <section aria-labelledby="reply-title">
+    <h2 id="reply-title">Ответим</h2>
+    <p>Пн–Пт, 10:00–18:00</p>
+    <p class="note">Отвечаем на заявки в течение рабочего дня.</p>
   </section>
 </aside>

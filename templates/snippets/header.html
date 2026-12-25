@@ -1,13 +1,14 @@
 <header class="site-header">
   <div id="top">
-    <h1><a href="{{ url_for('.home') }}">MySite</a></h1>
+    <a class="brand" href="{{ url_for('main.home') }}">MySite</a>
     <p class="tagline">Веб-студия для небольших проектов</p>
   </div>
   <nav id="menu" aria-label="Основная навигация">
     <ul>
-      <li><a href="{{ url_for('.home') }}"{% if request.endpoint == 'home' %} aria-current="page"{% endif %}>Главная</a></li>
-      <li><a href="{{ url_for('.price') }}"{% if request.endpoint == 'price' %} aria-current="page"{% endif %}>Прайс</a></li>
-      <li><a href="{{ url_for('.work') }}"{% if request.endpoint == 'work' %} aria-current="page"{% endif %}>Наши работы</a></li>
+      <li><a href="{{ url_for('main.home') }}"{% if request.endpoint == 'main.home' %} aria-current="page"{% endif %}>Главная</a></li>
+      <li><a href="{{ url_for('main.price') }}"{% if request.endpoint == 'main.price' %} aria-current="page"{% endif %}>Прайс</a></li>
+      <li><a href="{{ url_for('main.work') }}"{% if request.endpoint == 'main.work' %} aria-current="page"{% endif %}>Наши работы</a></li>
+      <li><a href="{{ url_for('main.contact') }}"{% if request.endpoint == 'main.contact' %} aria-current="page"{% endif %}>Контакты</a></li>
     </ul>
   </nav>
 </header>

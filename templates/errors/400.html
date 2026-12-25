@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Ошибка запроса{% endblock %}
+{% block description %}Не удалось обработать запрос.{% endblock %}
+{% block robots %}noindex{% endblock %}
+{% block canonical %}{% endblock %}
+{% block og_url %}{% endblock %}
+{% block content %}
+<article id="col2" class="content error-page">
+  <h1>Ошибка запроса</h1>
+  <p class="lead">{{ message }}</p>
+  <p><a class="button" href="{{ url_for('main.contact') }}">Попробовать снова</a></p>
+</article>
+{% include "snippets/col1.html" %}
+{% include "snippets/col3.html" %}
+{% endblock %}

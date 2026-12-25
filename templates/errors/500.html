@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Ошибка сервера{% endblock %}
+{% block description %}На сервере произошла ошибка.{% endblock %}
+{% block robots %}noindex{% endblock %}
+{% block canonical %}{% endblock %}
+{% block og_url %}{% endblock %}
+{% block content %}
+<article id="col2" class="content error-page">
+  <h1>Что-то пошло не так</h1>
+  <p class="lead">Мы уже разбираемся. Попробуйте обновить страницу или вернуться на главную чуть позже.</p>
+  <p><a class="button" href="{{ url_for('main.home') }}">На главную</a></p>
+</article>
+{% include "snippets/col1.html" %}
+{% include "snippets/col3.html" %}
+{% endblock %}

@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dev.txt
+          python -m pip check
+      - name: Run tests
+        run: python -m pytest -q
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: tests
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build Docker image
+        run: docker build --tag flask-site-example:ci .
+      - name: Smoke-test container
+        env:
+          SECRET_KEY: ci-only-secret
+          SITE_URL: http://127.0.0.1:8000
+        run: |
+          set -euo pipefail
+          docker run --detach --name flask-site-example \
+            --publish 8000:8000 \
+            --env SECRET_KEY="$SECRET_KEY" \
+            --env SITE_URL="$SITE_URL" \
+            flask-site-example:ci
+          trap 'docker rm --force flask-site-example >/dev/null 2>&1 || true' EXIT
+
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:8000/ >/dev/null; then
+              echo "Application is up"
+              exit 0
+            fi
+            sleep 1
+          done
+
+          docker logs flask-site-example
+          exit 1
