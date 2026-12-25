@@ -1,12 +1,19 @@
 {% extends "base.html" %}
 {% block title %}Главная{% endblock %}
 {% block content %}
+<article id="col2" class="content">
+  <h2>Сайты, в которых легко разобраться</h2>
+  <p class="lead">MySite — небольшая веб-студия. Проектируем и собираем сайты, которые помогают рассказать о продукте и привести посетителя к нужному действию.</p>
+  <p>Мы начинаем с задачи и аудитории, а не с готового шаблона. Поэтому в проекте нет лишних блоков: каждый элемент отвечает на вопрос посетителя и ведёт его к следующему шагу.</p>
+  <h3>Что мы делаем</h3>
+  <ul>
+    <li>лендинги для запуска новых продуктов и услуг;</li>
+    <li>корпоративные сайты с понятной структурой разделов;</li>
+    <li>адаптивную вёрстку для смартфонов, планшетов и десктопов;</li>
+    <li>поддержку и развитие сайта после запуска.</li>
+  </ul>
+  <p><a class="button" href="{{ url_for('.price') }}">Посмотреть цены</a></p>
+</article>
 {% include "snippets/col1.html" %}
-<div id="col2">
-  <h2>Introduction</h2>
-  <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.</p>
-  <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.</p>
-  <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.</p>
-</div>
 {% include "snippets/col3.html" %}
 {% endblock %}

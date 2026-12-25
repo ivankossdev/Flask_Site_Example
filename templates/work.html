@@ -1,10 +1,33 @@
 {% extends "base.html" %}
 {% block title %}Наши работы{% endblock %}
 {% block content %}
-{% include "snippets/col1.html" %}
-<div id="col2">
-  <h2>Наши работы</h2>
-
+<article id="col2" class="content">
+  <h2>Избранные проекты</h2>
+  <p class="lead">Несколько примеров того, как мы собираем сайты под разные задачи. Названия и описания вымышлены — это демонстрационный набор.</p>
+  <div class="project-grid">
+    <article class="project-card">
+      <h3>Кофейня «Зерно»</h3>
+      <p class="project-meta">Лендинг</p>
+      <p>Одностраничный сайт с меню, историей кофейни и формой предзаказа.</p>
+    </article>
+    <article class="project-card">
+      <h3>Школа плавания «Волна»</h3>
+      <p class="project-meta">Корпоративный сайт</p>
+      <p>Сайт школы с расписанием занятий, описанием направлений и анкетами тренеров.</p>
+    </article>
+    <article class="project-card">
+      <h3>Мастерская керамики «Глина»</h3>
+      <p class="project-meta">Интернет-магазин</p>
+      <p>Каталог изделий ручной работы с фильтрами и формой заказа.</p>
+    </article>
+    <article class="project-card">
+      <h3>Бюро переводов «Слово»</h3>
+      <p class="project-meta">Корпоративный сайт</p>
+      <p>Сайт с описанием направлений перевода, расчётом стоимости и контактами специалистов.</p>
+    </article>
   </div>
+  <p><a class="button" href="{{ url_for('.price') }}">Рассчитать проект</a></p>
+</article>
+{% include "snippets/col1.html" %}
 {% include "snippets/col3.html" %}
 {% endblock %}

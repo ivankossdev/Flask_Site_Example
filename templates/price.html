@@ -1,10 +1,53 @@
 {% extends "base.html" %}
 {% block title %}Прайс{% endblock %}
 {% block content %}
-{% include "snippets/col1.html" %}
-<div id="col2">
-  <h2>Прайс</h2>
-
+<article id="col2" class="content">
+  <h2>Стоимость услуг</h2>
+  <p class="lead">Стоимость зависит от объёма задач и нужных интеграций. В таблице — ориентиры для типовых проектов.</p>
+  <div class="table-wrap" role="region" aria-label="Таблица цен" tabindex="0">
+    <table class="price-table" role="table">
+      <caption>Ориентировочные цены на разработку</caption>
+      <thead role="rowgroup">
+        <tr role="row">
+          <th scope="col" role="columnheader">Услуга</th>
+          <th scope="col" role="columnheader">Что входит</th>
+          <th scope="col" role="columnheader">Стоимость</th>
+        </tr>
+      </thead>
+      <tbody role="rowgroup">
+        <tr role="row">
+          <th scope="row" role="rowheader">Лендинг</th>
+          <td role="cell" data-label="Что входит">До 5 смысловых блоков, адаптивная вёрстка, форма обратной связи</td>
+          <td role="cell" data-label="Стоимость">от 35&nbsp;000&nbsp;₽</td>
+        </tr>
+        <tr role="row">
+          <th scope="row" role="rowheader">Корпоративный сайт</th>
+          <td role="cell" data-label="Что входит">До 10 страниц, общий шаблон, базовая SEO-подготовка</td>
+          <td role="cell" data-label="Стоимость">от 80&nbsp;000&nbsp;₽</td>
+        </tr>
+        <tr role="row">
+          <th scope="row" role="rowheader">Интернет-магазин</th>
+          <td role="cell" data-label="Что входит">Каталог до 500 товаров, корзина, подключение оплаты</td>
+          <td role="cell" data-label="Стоимость">от 120&nbsp;000&nbsp;₽</td>
+        </tr>
+        <tr role="row">
+          <th scope="row" role="rowheader">Поддержка</th>
+          <td role="cell" data-label="Что входит">Обновления, консультации и правки контента</td>
+          <td role="cell" data-label="Стоимость">от 10&nbsp;000&nbsp;₽/мес.</td>
+        </tr>
+      </tbody>
+    </table>
   </div>
+  <p class="note">Цены приведены для примера. Точная смета готовится после обсуждения задачи.</p>
+  <h3>Как мы работаем</h3>
+  <ol>
+    <li>Обсуждаем задачу и цели.</li>
+    <li>Готовим прототип и смету.</li>
+    <li>Собираем и тестируем сайт.</li>
+    <li>Запускаем и остаёмся на поддержке.</li>
+  </ol>
+  <p><a class="button" href="{{ url_for('.work') }}">Посмотреть работы</a></p>
+</article>
+{% include "snippets/col1.html" %}
 {% include "snippets/col3.html" %}
 {% endblock %}

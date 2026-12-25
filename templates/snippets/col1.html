@@ -1,21 +1,25 @@
-<div id="col1">
-  <h2>Вход</h2>
-  <p class="demo-note" id="login-demo-note">Демонстрационная форма: вход пока не подключён.</p>
-  <form class="demo-form" aria-describedby="login-demo-note">
-    <label for="tf1">Имя</label>
-    <input type="text" id="tf1" name="username" autocomplete="username" disabled />
-    <label for="tf2">Пароль</label>
-    <input type="password" id="tf2" name="password" autocomplete="current-password" disabled />
-    <button type="submit" disabled>Войти</button>
-  </form>
+<aside id="col1" class="sidebar" aria-label="Вход и голосование">
+  <section aria-labelledby="login-title">
+    <h2 id="login-title">Вход</h2>
+    <p class="demo-note" id="login-demo-note">Демонстрационная форма: вход пока не подключён.</p>
+    <form class="demo-form" aria-describedby="login-demo-note">
+      <label for="tf1">Имя</label>
+      <input type="text" id="tf1" name="username" autocomplete="username" disabled />
+      <label for="tf2">Пароль</label>
+      <input type="password" id="tf2" name="password" autocomplete="current-password" disabled />
+      <button type="submit" disabled>Войти</button>
+    </form>
+  </section>
 
-  <h2>Голосование</h2>
-  <p class="demo-note" id="vote-demo-note">Демонстрационная форма: голосование пока не подключено.</p>
-  <form class="demo-form" aria-describedby="vote-demo-note">
-    <fieldset disabled>
-      <legend>Выберите вариант</legend>
-      <label><input id="rb1" name="vote" type="radio" value="yes" /> Да</label>
-      <label><input id="rb2" name="vote" type="radio" value="no" /> Нет</label>
-    </fieldset>
-  </form>
-</div>
+  <section aria-labelledby="vote-title">
+    <h2 id="vote-title">Голосование</h2>
+    <p class="demo-note" id="vote-demo-note">Демонстрационная форма: голосование пока не подключено.</p>
+    <form class="demo-form" aria-describedby="vote-demo-note">
+      <fieldset disabled>
+        <legend>Выберите вариант</legend>
+        <label class="radio-option"><input id="rb1" name="vote" type="radio" value="yes" /> Да</label>
+        <label class="radio-option"><input id="rb2" name="vote" type="radio" value="no" /> Нет</label>
+      </fieldset>
+    </form>
+  </section>
+</aside>

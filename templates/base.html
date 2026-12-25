@@ -3,17 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="MySite — учебный сайт веб-студии: услуги, цены и примеры работ.">
 <title>{% block title %}Главная{% endblock %} — MySite</title>
 <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet" type="text/css" />
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Перейти к содержимому</a>
   <div class="mainPage">
     {% include "snippets/header.html" %}
-    <div id="header"></div>
-    <div id="gutter"></div>
-    {% block content %} {% endblock %}
+    <div class="banner" aria-hidden="true"></div>
+    <main id="main-content" class="page-content" tabindex="-1">
+      {% block content %}{% endblock %}
+    </main>
     {% include "snippets/bottom.html" %}
-    <div class="clear">&nbsp;</div>
     {% include "snippets/footer.html" %}
   </div>
 </body>

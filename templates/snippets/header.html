@@ -1,10 +1,13 @@
-<div id="top">
-  <h1>Your <span style="font-weight:bold; color:#bbb;">Company</span> Name</h1>
-</div>
-<div id="menu">
-  <ul>
-    <li><a href="{{ url_for('.home') }}" title="Link 1"><span>Домашняя страница</span></a></li>
-    <li><a href="{{ url_for('.price') }}" title="Link 1"><span>Прайс</span></a></li>
-    <li><a href="{{ url_for('.work') }}" title="Link 2"><span>Наши работы</span></a></li>
-  </ul>
-</div>
+<header class="site-header">
+  <div id="top">
+    <h1><a href="{{ url_for('.home') }}">MySite</a></h1>
+    <p class="tagline">Веб-студия для небольших проектов</p>
+  </div>
+  <nav id="menu" aria-label="Основная навигация">
+    <ul>
+      <li><a href="{{ url_for('.home') }}"{% if request.endpoint == 'home' %} aria-current="page"{% endif %}>Главная</a></li>
+      <li><a href="{{ url_for('.price') }}"{% if request.endpoint == 'price' %} aria-current="page"{% endif %}>Прайс</a></li>
+      <li><a href="{{ url_for('.work') }}"{% if request.endpoint == 'work' %} aria-current="page"{% endif %}>Наши работы</a></li>
+    </ul>
+  </nav>
+</header>

@@ -1,18 +1,23 @@
-<div id="col3">
-  <h2>Мы находимся</h2>
-  <form method="get" id="searchform" role="search" aria-describedby="search-demo-note">
-    <div>
-      <label class="visually-hidden" for="s">Поиск по сайту</label>
-      <input type="search" value="" name="s" id="s" placeholder="Поиск" disabled />
-      <input type="submit" id="searchsubmit" value="Найти" disabled />
-    </div>
-  </form>
-  <p class="demo-note" id="search-demo-note">Демонстрационная форма: поиск пока не подключён.</p>
-  <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit,
-    sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat.
-    Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis
-    nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in
-    vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at
-    vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit
-    augue duis dolore te feugait nulla facilisi.</p>
-</div>
+<aside id="col3" class="sidebar" aria-label="Контакты и поиск">
+  <section id="contacts" aria-labelledby="contacts-title">
+    <h2 id="contacts-title">Контакты</h2>
+    <address>
+      <p>г. Москва,<br>ул. Примерная, д. 1</p>
+      <p><a href="mailto:hello@example.com">hello@example.com</a></p>
+      <p><a href="tel:+70000000000">+7 (000) 000-00-00</a></p>
+    </address>
+    <p class="note">Контактные данные приведены для примера.</p>
+  </section>
+
+  <section aria-labelledby="search-title">
+    <h2 id="search-title">Поиск</h2>
+    <form method="get" id="searchform" role="search" aria-describedby="search-demo-note">
+      <div>
+        <label class="visually-hidden" for="s">Поиск по сайту</label>
+        <input type="search" value="" name="s" id="s" placeholder="Поиск" disabled />
+        <input type="submit" id="searchsubmit" value="Найти" disabled />
+      </div>
+    </form>
+    <p class="demo-note" id="search-demo-note">Демонстрационная форма: поиск пока не подключён.</p>
+  </section>
+</aside>
